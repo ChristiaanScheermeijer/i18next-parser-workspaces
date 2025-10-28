@@ -1,6 +1,5 @@
 import colors from 'colors';
-import { loadConfig, printCommandInformation, validateProjectPath } from './utils.js';
-import { parseTranslations } from '../parsers/translations.js';
+import { printCommandInformation, validateProjectPath } from './utils.js';
 import { fillMissingTranslations } from '../parsers/sync.js';
 
 type Options = {
