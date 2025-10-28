@@ -79,9 +79,6 @@ export async function copyTranslations(sourceProject: string, targetProject: str
   const targetLocalesPath = resolveLocalesPath(targetConfig);
 
   const namespaces = translationKeys.map((key: string) => key.split(':')[0]);
-
-  console.log(translationKeys);
-
   const sourceTranslations: Record<string, unknown> = {};
 
   // in the first pass, we build a translation dictionary using flattened keys
