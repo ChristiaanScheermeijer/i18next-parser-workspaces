@@ -3,6 +3,7 @@ import { program } from 'commander';
 import { parse } from '../lib/commands/parse.js';
 import { namespaces } from '../lib/commands/namespaces.js';
 import { fillMissing } from '../lib/commands/fill-missing.js';
+import { copyTranslationKeys } from '../lib/commands/copy-keys.js';
 import { exportTrans } from '../lib/commands/export-translations.js';
 import { importTrans } from '../lib/commands/import-translations.js';
 
@@ -51,5 +52,14 @@ program
   .option('--ignoreNamespaces [-i] <namespaces>', 'ignore namespaces comma separated', '')
   .option('--verbose', 'enable additional logging', false)
   .action((projectsDir, csvFile, options) => importTrans(projectsDir, csvFile, options));
+
+program
+  .command('copy')
+  .description('copy translations keys from projectA to projectB')
+  .argument('<projectA>', 'the source project directory')
+  .argument('<projectB>', 'the target project directory')
+  .argument('<keys>', 'the translation keys to copy with namespace')
+  .option('--verbose', 'enable additional logging', false)
+  .action((projectA, projectB, keys, options) => copyTranslationKeys(projectA, projectB, keys, options));
 
 program.parse();
