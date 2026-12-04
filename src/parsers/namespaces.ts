@@ -1,6 +1,6 @@
 import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { UserConfig } from 'i18next-parser';
+import { I18nextToolkitConfig } from 'i18next-cli';
 import colors from 'colors';
 import { resolveLocalesPath } from '../utils/resolve-locales-path.js';
 
@@ -17,12 +17,11 @@ async function formatFile(fileContents: string, outputPath: string, configPath: 
   return fileContents;
 }
 
-export async function generateNamespaces(outputPath: string, config: UserConfig, prettierConfigPath: string, locale?: string, verbose = false) {
+export async function generateNamespaces(outputPath: string, config: I18nextToolkitConfig, prettierConfigPath: string, locale?: string, verbose = false) {
   const defaultLocale = locale || config.locales?.[0];
   const localesPath = resolveLocalesPath(config);
 
-  if (!defaultLocale)
-    throw new Error("Couldn't determine a locale, please configure the locales in the i18next-parser config or pass it with --locale <locale>");
+  if (!defaultLocale) throw new Error("Couldn't determine a locale, please configure the locales in the i18next-cli config or pass it with --locale <locale>");
 
   const namespaces = readdirSync(join(localesPath, defaultLocale))
     .filter((namespace) => !/_old\.json/.test(namespace) && namespace.endsWith('.json'))

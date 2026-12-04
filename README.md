@@ -1,20 +1,21 @@
 # i18next Parser Workspaces Utilities
 
 **i18next-workspaces** is a Node.js tool designed to simplify the process of internationalization (i18n) for TypeScript
-projects using i18next-parser. It scans your project's source files based on your TypeScript configuration, allowing it
-to seamlessly work within project workspaces without the need for configuring i18next-parser to scan absolute file paths
+projects using i18next-cli. It scans your project's source files based on your TypeScript configuration, allowing it
+to seamlessly work within project workspaces without the need for configuring i18next-cli to scan absolute file paths
 within the workspace.
 
 ## References
 
-- https://github.com/i18next/i18next-parser
+- https://github.com/i18next/i18next-cli
+- https://www.i18next.com/cli
 - https://github.com/prettier/prettier
 
 ## Features
 
 - **Automatic Scanning**: Automatically scans all source files within your TypeScript project based on your project's
   tsconfig.json file.
-- **Configurability**: Customize i18next-parser behavior using your own configuration file.
+- **Configurability**: Customize i18next-cli behavior using your own configuration file.
 - **Resource File Generation**: Generate a resources file that exports all namespaces for easy reference.
 - **Prettier Integration**: Optionally use a Prettier configuration file to ensure consistent code formatting.
 - **Verbose Logging**: Enable additional logging for more insight into the scanning process.
@@ -28,9 +29,11 @@ npm install -D i18next-parser-workspaces
 yarn add -D i18next-parser-workspaces
 ```
 
+i18next-cli requires Node.js 22 or newer.
+
 ## Project
 
-The target project should have a tsconfig.json and i18next configuration.
+The target project should have a tsconfig.json and an i18next-cli configuration (`i18next.config.[ts,js,mjs,cjs]`).
 
 ## Usage
 
@@ -53,7 +56,7 @@ $ i18next-workspaces parse --verbose ./packages/frontend
 
 #### Options
 
-- `--config <file>`: path to your i18next-parser config (default: i18next-parser.config.[js,mjs])
+- `--config <file>`: path to your i18next-cli config (default: i18next.config.[ts,js,mjs,cjs])
 - `--verbose`: enable additional logging for debugging purposes.
 - `--h, --help`: display help for command
 
@@ -68,7 +71,7 @@ $ i18next-workspaces namespaces --verbose ./packages/frontend ./src/i18n/resourc
 
 #### Options
 
-- `--config <file>`: path to your i18next-parser config (default: i18next-parser.config.[js,mjs])
+- `--config <file>`: path to your i18next-cli config (default: i18next.config.[ts,js,mjs,cjs])
 - `--locale <locale>`: specify the locale to look for namespaces (defaults: first found locale).
 - `--prettier <config>`: specify the path to the Prettier configuration file (default: ".prettierrc").
 - `--verbose`: enable additional logging for debugging purposes.
@@ -85,8 +88,8 @@ $ i18next-workspaces fill-missing --verbose ./packages/frontend ./packages/app
 
 #### Options
 
-- `--configA <file>`: path to your i18next-parser config for projectA (default: i18next-parser.config.[js,mjs])
-- `--configB <file>`: path to your i18next-parser config for projectB (default: i18next-parser.config.[js,mjs])
+- `--configA <file>`: path to your i18next-cli config for projectA (default: i18next.config.[ts,js,mjs,cjs])
+- `--configB <file>`: path to your i18next-cli config for projectB (default: i18next.config.[ts,js,mjs,cjs])
 - `--verbose`: enable additional logging for debugging purposes.
 - `--h, --help`: display help for command
 
